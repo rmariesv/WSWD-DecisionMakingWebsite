@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WHAT SHOULD WE DO?</title>
+<meta name="claude:search" content="A decision-making website where you spin a wheel, flip a coin or roll dice for quick choices. For bigger decisions, you list weighted pros and cons and watch a balance scale tip. It has a pastel, playful look.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=Sora:wght@800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ec;--card:#fffcf9;--ink:#45151B;--mute:#6e3c42;--berry:#C74E51;--plum:#45151B;--line:#f0ddc8;--soft:#fbeaea;--pink:#f8d5dd;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.big,.brand{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}
+.in{max-width:1160px;margin:auto;padding:0 20px;width:100%}
+header,footer{border-bottom:1px solid var(--line)}footer{border:0;border-top:1px solid var(--line);padding:28px 0;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;min-height:80px}
+footer .bar{min-height:0}
+.brand{font-weight:700;font-size:19px;display:flex;gap:12px;align-items:center}
+.brand i{font-style:normal;background:var(--berry);color:#fff;border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+nav{display:flex;flex-wrap:wrap;gap:6px;font-weight:700;font-size:14px}
+nav a{padding:8px 16px;border-radius:30px}nav a[aria-current]{background:#EA9DAE;color:#45151B}
+footer nav{font-weight:400;color:var(--mute)}
+.page{padding:48px 0 56px}
+.kick{color:var(--berry);font-weight:700;font-size:13px;letter-spacing:2px}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);letter-spacing:-.02em;margin:12px 0}
+p{margin:8px 0;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:30px;margin-top:28px}
+.stage,.panel{border-radius:20px;position:relative}
+.stage{padding:22px;text-align:center;background:var(--tint) radial-gradient(#0002 1px,transparent 1.5px) 0 0/30px 30px;display:flex;flex-direction:column;align-items:center}
+.tag{align-self:stretch;display:flex;justify-content:space-between;font-weight:700;font-size:13px;letter-spacing:1px}
+.tag b{background:#fff;border-radius:20px;padding:4px 14px;letter-spacing:0}
+.panel{background:var(--card);border:1px solid var(--line);padding:30px}
+.panel h2{font-size:30px}
+svg{width:100%;max-width:520px;height:auto;margin:auto;font-family:Inter,sans-serif;fill:var(--ink)}
+button,input,select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;min-width:0}
+button{cursor:pointer;border:0;font-weight:700;background:var(--soft)}
+button:disabled{opacity:.6}
+.go{display:block;width:100%;background:var(--berry);color:#fff;margin:20px 0 12px;padding:15px}
+.row{display:flex;gap:8px;margin:8px 0;align-items:center}.row input{flex:1}
+.x{background:none}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.note{background:var(--soft);border-radius:10px;padding:12px 18px;margin-top:20px}
+.big{font-size:34px;font-weight:700;min-height:38px}
+.pill{display:inline-block;border-radius:30px;padding:3px 14px;font-weight:700;font-size:13px;margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,7.5vw,6rem);line-height:.95}
+.hero .go{display:inline-block;width:auto}
+.art{background:var(--pink) radial-gradient(#C74E5140 1px,transparent 1.5px) 0 0/28px 28px;border-radius:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:28px}
+.cards a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.cards a:hover{border-color:var(--berry)}
+.cards i{font-style:normal;font-size:28px;width:60px;height:60px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+.cards h3{font-size:25px}.cards p{font-size:14px}
+.sides{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.sides button{padding:12px 0}
+.sides [aria-pressed=true]{background:#fde4d6;color:var(--berry)}
+#wheelG{transition:transform 3.5s cubic-bezier(.15,.7,.1,1);transform-origin:200px 200px}
+#coin{transform-origin:center}.flip{animation:f 1s}.roll{animation:r .9s}
+@keyframes f{50%{transform:translateY(-50px) rotateX(900deg)}}
+@keyframes r{50%{transform:translateY(-40px) rotate(360deg)}}
+#dice{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-content:center;flex:1;padding:40px 0}
+.die{width:150px;height:150px;border:2px solid var(--ink);border-radius:30px;box-shadow:5px 8px 0 #C74E51;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:18px;place-items:center;transform:rotate(-10deg)}
+.die:nth-child(even){transform:rotate(10deg)}
+.die s{width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.die b{grid-area:1/1/4/4;font:700 56px 'Space Grotesk',sans-serif}
+.result{background:var(--card);border-radius:16px;padding:22px;width:100%;text-align:left}
+.meter{display:flex;gap:6px;margin:12px 0}.meter span{height:10px;border-radius:5px;transition:flex .5s}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+section>*{animation:rise .5s both}section>*:nth-child(2){animation-delay:.07s}section>*:nth-child(3){animation-delay:.14s}section>*:nth-child(4){animation-delay:.21s}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+.bob{animation:bob 3s ease-in-out infinite alternate}.late{animation-delay:-1.5s}@keyframes bob{to{translate:0 -14px}}
+.spinslow{transform-origin:300px 200px;animation:turn 24s linear infinite}@keyframes turn{to{rotate:360deg}}
+.cards a{transition:translate .2s,box-shadow .2s}.cards a:hover{translate:0 -8px;box-shadow:0 12px 24px #45151B22}.cards i{transition:rotate .3s}.cards a:hover i{rotate:-12deg}
+button{transition:scale .12s}button:active:not(:disabled){scale:.96}
+.pop{animation:pop .5s}@keyframes pop{0%{scale:.4;opacity:0}70%{scale:1.15}}
+.new{animation:rise .35s}
+.bit{position:fixed;width:10px;height:10px;border-radius:2px;pointer-events:none;z-index:20}
+@media(max-width:800px){.split,.hero{grid-template-columns:1fr}.panel,.stage{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.page{padding-top:28px}section:not(#home) h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:0}section:not(#home) .split{margin-top:16px}
+.stage>.go{max-width:320px;margin:14px auto}#dice{padding:28px 0}
+.win{position:absolute;top:50%;left:16px;right:16px;translate:0 -50%;max-width:380px;margin:auto;background:#45151B;color:#fff8ec;border-radius:20px;padding:28px 20px;box-shadow:0 18px 50px #45151B66;z-index:5;overflow-wrap:anywhere}
+.win .big{font-size:42px}.win button{margin:8px 4px 0}.win .first{background:#FBDE9C}
+.hero h1.mix{font:800 clamp(2.7rem,7.3vw,5.6rem)/.9 Sora,system-ui,sans-serif;letter-spacing:-.07em;padding-bottom:12px}
+@media(min-width:801px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.mix em{display:table;margin-top:-.1em;font:italic 500 1.45em/.9 'Playfair Display',Georgia,serif;letter-spacing:-.03em;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+h1,h2,h3,.brand{font-family:Sora,system-ui,sans-serif;font-weight:800;letter-spacing:-.05em}
+.hero h1.mix{letter-spacing:-.07em}
+/* refined */
+.page{padding-bottom:88px}.hero{gap:64px}
+.stage,.art{background-image:none;border:1px solid #45151B14;border-radius:8px}
+.panel,.cards a,.result,.win{border-radius:8px}
+.panel,.cards a{border-color:#45151B1f;box-shadow:0 18px 40px -28px #45151B55}
+.panel h2{font-size:24px}
+button,input,select{border-radius:4px}input,select{border-color:#45151B26}
+.go{background:#45151B;color:#fff8ec;font-weight:600;letter-spacing:.04em;border-radius:40px}
+.go:hover:not(:disabled){background:#C74E51}
+nav a{font-weight:600;border-radius:0;padding:8px 2px;margin:0 10px;border-bottom:2px solid transparent}
+nav a[aria-current]{background:none;border-color:#C74E51}nav a:hover{border-color:#EA9DAE}
+.brand i{background:#45151B}
+svg [stroke="#45151B"]{stroke-width:1.2}
+.cards i{border-radius:50%}.cards a:hover{translate:0 -4px}.cards a:hover i{rotate:none}
+.die{border-width:1px;border-radius:22px;box-shadow:0 14px 24px -10px #45151B66}
+.win{border:1px solid #FBDE9C;box-shadow:0 24px 60px #45151B55}
+.cards{gap:24px}footer{padding:40px 0}
+/* motion for clickables */
+button{position:relative;overflow:hidden;transition:scale .15s,translate .2s,box-shadow .2s,background-color .25s}
+button:hover:not(:disabled){translate:0 -2px;box-shadow:0 8px 16px -8px #45151B77}
+.go{transition:scale .15s,translate .2s,box-shadow .2s,background-color .25s,letter-spacing .25s}.go:hover:not(:disabled){letter-spacing:.09em}
+nav a{transition:translate .2s,border-color .25s,color .25s}nav a:hover{translate:0 -3px;color:#C74E51}
+.brand i{transition:rotate .5s}.brand:hover i{rotate:360deg}
+.cards a:hover{translate:0 -8px}.cards a:active{scale:.97}.cards a{transition:translate .25s,scale .15s,box-shadow .25s}
+.cards a:hover i{animation:wiggle .6s}@keyframes wiggle{25%{rotate:-14deg}60%{rotate:12deg}}
+.x:hover:not(:disabled){rotate:8deg;color:#C74E51}
+input,select{transition:border-color .2s,box-shadow .2s}input:hover,select:hover{border-color:#C74E51}input:focus,select:focus{box-shadow:0 0 0 4px #EA9DAE55}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#EA9DAE;pointer-events:none}
+/* text colour */
+:root{--ink:#382634;--mute:#66515f}.brand{color:#382634}.cards a:hover h3{color:#a33c63}.cards h3{transition:color .25s}
+.go{background:#C74E51}.go:hover:not(:disabled){background:#45151B}
+.faq{max-width:760px;margin:80px auto 0}.faq h2{text-align:center;font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:24px}
+.faq details{border-bottom:1px solid #45151B26}.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 4px;font-weight:600;transition:color .25s}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';font-size:22px;line-height:1;color:#C74E51;transition:rotate .3s}
+.faq details[open] summary:after{rotate:45deg}.faq summary:hover{color:#C74E51}.faq details p{padding:0 4px 14px;animation:rise .35s}
+h1,h2,h3,.brand,.brand.brand{color:#382634}:root{--mute:#382634}
+.hero h1.mix{color:#8e1f3f}
+.mix em{background:linear-gradient(90deg,#C74E51,#e8702f);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration-color:#e8702f;padding:0 .08em .12em 0}
+.sides button,.sides button:hover:not(:disabled){box-shadow:none}
+footer .in{max-width:none;padding:0 40px}.fgroup{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;color:var(--mute)}.fgroup.small{font-size:13px;gap:6px 22px;opacity:.75}
+@media(max-width:600px){footer .in{padding:0 20px}}
+.fgroup.small{margin-left:auto}footer .in{max-width:1160px;padding:0 20px}
+header .bar{justify-content:center}header .brand{display:none}
+header{border:0}header .bar{gap:14px}
+#top{width:auto;justify-content:center!important;margin:14px 0;border-radius:60px;font-size:14px;padding:29px 34px;column-gap:18px;background:#fffcf9;border:1px solid #38263433;border-radius:40px;padding:5px;justify-content:center;gap:2px 30px;outline:1px solid #38263418;outline-offset:4px}
+#top a{margin:0 10px;border-bottom:2px solid transparent;border-radius:0;line-height:1.2;padding:8px 4px 1px;transition:border-color .25s,translate .2s}
+#top a:hover{border-color:#EA9DAE}#top a[aria-current]{border-color:#C74E51;color:#382634}
+@media(max-width:600px){#top{border-radius:22px;margin:8px 0;font-size:14px;padding:20px 14px;column-gap:4px}#top a{padding:6px 2px 1px;margin:0 7px}}
+.bulb{fill:#fbde9c;animation:blink 1.2s steps(1) infinite}.b2{animation-delay:-.6s}@keyframes blink{50%{fill:#8d4a4f}}
+#coin{transform-box:fill-box;transform-origin:center}.moon,.tails .sun{display:none}.tails .moon{display:inline}
+.dd{width:130px;height:140px;display:grid;place-items:center;perspective:600px;--a:#C74E51;--b:#fff8ec}.dd.c1{--a:#FBDE9C;--b:#45151B}
+.tilt{width:96px;height:96px;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-28deg)}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.face{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;padding:10px;border-radius:14px;background:linear-gradient(135deg,#fff3,#0000 45%,#0002) var(--a);border:1px solid #45151B44;backface-visibility:hidden}
+.face s{width:17px;height:17px;border-radius:50%;background:var(--b);box-shadow:inset 0 2px 3px #0006}
+.f1{transform:translateZ(48px)}.f2{transform:rotateY(90deg) translateZ(48px)}.f3{transform:rotateX(90deg) translateZ(48px)}.f4{transform:rotateX(-90deg) translateZ(48px)}.f5{transform:rotateY(-90deg) translateZ(48px)}.f6{transform:rotateY(180deg) translateZ(48px)}
+.dd .gem{width:130px;filter:drop-shadow(0 10px 8px #45151B44)}.gem .body{fill:var(--a)}.gem text{fill:#45151B}
+.dd.roll .cube{animation:tumble .9s ease-in-out}@keyframes tumble{to{transform:rotateX(720deg) rotateY(540deg)}}
+</style>
+</head>
+<body>
+<header><div class="in bar"><a class="brand" href="#home" aria-label="What should we do? Home"><i>?</i><span>WHAT SHOULD WE DO?</span></a><nav id="top"></nav></div></header>
+<main class="in page">
+
+<section id="home">
+<div class="hero">
+ <div>
+  <h1 class="mix">What should <em>we do?</em></h1>
+  <p>For the tiny toss-ups and the big what-ifs. Leave it to chance, or give the choice a little more thought.</p>
+  <button class="go" id="explore">Explore the tools ↓</button></div>
+ <div class="art"><svg viewBox="0 0 600 420" aria-hidden="true">
+  <circle cx="300" cy="200" r="175" fill="none" stroke="#b97f78" stroke-dasharray="4 8"/>
+  <circle cx="306" cy="209" r="140" fill="#C74E51"/>
+  <g stroke="#45151B" stroke-width="2"><g class="spinslow"><path d="M300 200V60A140 140 0 0 1 440 200Z" fill="#EA9DAE"/><path d="M300 200H440A140 140 0 0 1 300 340Z" fill="#F99256"/><path d="M300 200V340A140 140 0 0 1 160 200Z" fill="#FBDE9C"/><path d="M300 200H160A140 140 0 0 1 300 60Z" fill="#C74E51"/></g>
+  <g class="bob"><circle cx="465" cy="120" r="54" fill="#FBDE9C"/><circle cx="465" cy="120" r="42" fill="none"/><path d="M465 95l7 18 18 7-18 7-7 18-7-18-18-7 18-7Z" fill="#45151B" stroke="none"/></g>
+  <g class="bob late"><rect x="100" y="220" width="100" height="105" rx="20" fill="#EA9DAE" transform="rotate(-16 150 270)"/><g fill="#45151B" stroke="none"><circle cx="126" cy="260" r="7"/><circle cx="152" cy="272" r="7"/><circle cx="178" cy="284" r="7"/></g></g></g>
+  <circle cx="300" cy="200" r="76" fill="#45151B"/><text x="300" y="235" text-anchor="middle" font-size="100" font-weight="700" fill="#fff">?</text>
+  <path d="M282 34h36l-18 30Z"/>
+  <path d="M75 140h32m-16-16v32M525 270h40m-20-20v40" stroke="#45151B" stroke-width="2"/>
+ </svg></div>
+</div>
+<div id="tools" style="padding-top:56px"><h2 style="font-size:clamp(2rem,5vw,3rem)">How do you want to decide?</h2><p>Four tools for different kinds of decisions.</p><div class="cards" id="cards"></div></div>
+<div class="faq"><h2>Frequently asked questions</h2>
+<details><summary>Which tool should I use?</summary><p>Use the coin for two choices and the wheel for several. Dice give you numbers to use however you like. For a decision with real consequences, weigh the pros and cons.</p></details>
+<details><summary>Are the results really random?</summary><p>The wheel, coin and dice use your browser’s random number generator. Each option, side or number has an equal chance.</p></details>
+<details><summary>How does the pros and cons scale work?</summary><p>You give each point a weight from 1 to 5. The scale adds up each side and tips toward the heavier total.</p></details>
+<details><summary>Should I follow the result?</summary><p>Treat it as a nudge, not an order. If the answer disappoints you, that tells you something too.</p></details>
+<details><summary>Are my entries saved?</summary><p>No. Your options and points reset when you reload the page.</p></details>
+</div>
+</section>
+
+<section id="wheel">
+<h1>Spin the wheel</h1><p>Add your options, give the wheel a spin, and see where it lands.</p>
+<div class="split">
+ <div class="stage" style="--tint:#f8d5dd"><div class="tag" style="justify-content:flex-end"><b id="wStat">Ready to spin</b></div>
+  <svg viewBox="0 0 400 400" role="img" aria-label="Decision wheel"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e9b44c"/><stop offset=".7" stop-color="#fbde9c"/><stop offset="1" stop-color="#a86a1f"/></linearGradient></defs><circle cx="200" cy="206" r="192" fill="#45151B22"/><circle cx="200" cy="200" r="191" fill="url(#wg)"/><circle cx="200" cy="200" r="185" fill="#4a161d"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(7 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(22 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(37 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(52 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(67 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(82 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(97 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(112 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(127 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(142 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(157 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(172 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(187 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(202 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(217 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(232 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(247 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(262 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(277 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(292 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(307 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(322 200 200)"/><circle class="bulb" cx="200" cy="22" r="4.5" transform="rotate(337 200 200)"/><circle class="bulb b2" cx="200" cy="22" r="4.5" transform="rotate(352 200 200)"/><g id="wheelG"></g><circle cx="200" cy="200" r="165" fill="none" stroke="url(#wg)" stroke-width="5"/><circle cx="200" cy="200" r="48" fill="url(#wg)"/><circle cx="200" cy="200" r="38" fill="#4a161d" stroke="#fff3c4" stroke-width="2"/><text x="200" y="206" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="2" style="fill:#fbde9c">SPIN</text><path d="M178 8Q200-6 222 8L200 58Z" fill="url(#wg)" stroke="#4a161d" stroke-width="3"/><circle cx="200" cy="14" r="6" fill="#C74E51"/></svg>
+  <button class="go" id="spin">Spin the wheel ↻</button><div class="big" id="wOut" aria-live="polite"></div><button id="again" style="margin-bottom:14px" hidden>Remove it and spin again</button><div class="tag" style="justify-content:center" id="wCount"></div></div>
+ <div class="panel"><h2>Your options</h2><p>Edit the choices you want on the wheel.</p><div id="opts"></div>
+  <button id="addOpt" style="width:100%;color:var(--berry)">+ Add an option</button><p>Every option has the same chance of winning.</p></div>
+</div></section>
+
+<section id="coinPage">
+<h1>Flip a coin</h1><p>Two options, one toss. Put a choice on each side and let the coin call it.</p>
+<div class="split">
+ <div class="stage" style="--tint:#fdf0cf"><div class="tag" style="justify-content:flex-end"><b id="cStat">Ready to flip</b></div>
+  <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="192" fill="none" stroke="#b97f78" stroke-dasharray="4 8"/><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e9b44c"/><stop offset=".7" stop-color="#fbde9c"/><stop offset="1" stop-color="#a86a1f"/></linearGradient></defs><g id="coin"><circle cx="200" cy="212" r="146" fill="#8a5417"/><circle cx="200" cy="200" r="146" fill="url(#cg)"/><circle cx="200" cy="200" r="137" fill="none" stroke="#8a5417" stroke-width="12" stroke-dasharray="3 5"/><circle cx="200" cy="200" r="122" fill="url(#cg)" stroke="#fff3c4" stroke-width="4" transform="rotate(180 200 200)"/><circle cx="200" cy="200" r="108" fill="none" stroke="#8a5417" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 14"/><g class="sun" fill="#7a4612"><circle cx="200" cy="178" r="30"/><path d="M194 140L200 112L206 140Z" transform="rotate(0 200 178)"/><path d="M194 140L200 112L206 140Z" transform="rotate(45 200 178)"/><path d="M194 140L200 112L206 140Z" transform="rotate(90 200 178)"/><path d="M194 140L200 112L206 140Z" transform="rotate(135 200 178)"/><path d="M194 140L200 112L206 140Z" transform="rotate(180 200 178)"/><path d="M194 140L200 112L206 140Z" transform="rotate(225 200 178)"/><path d="M194 140L200 112L206 140Z" transform="rotate(270 200 178)"/><path d="M194 140L200 112L206 140Z" transform="rotate(315 200 178)"/></g><path class="moon" fill="#7a4612" d="M222 116a66 66 0 1 0 28 108a54 54 0 0 1-28-108Z"/><text id="face" x="200" y="282" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="4" style="fill:#7a4612">FLIP ME</text></g></svg>
+  <button class="go" id="flip">Flip the coin ↻</button><div aria-live="polite"><div class="big" id="cSide"></div><div id="cPick"></div></div></div>
+ <div class="panel"><h2>Choose your sides</h2><p>Give each side of the coin a choice.</p>
+  <span class="pill" style="background:#FBDE9C">Heads</span><div class="row"><input id="heads" aria-label="Heads choice" value="Cook at home"></div>
+  <span class="pill" style="background:#fde4d6">Tails</span><div class="row"><input id="tails" aria-label="Tails choice" value="Order in"></div>
+  <div class="note"><b>50 / 50 odds</b><p>Both sides are equally likely.</p></div></div>
+</div></section>
+
+<section id="dicePage">
+<h1>Roll the dice</h1><p>Roll one or more dice and use the numbers however you like.</p>
+<div class="split">
+ <div class="stage" style="--tint:#fde0c8"><div class="tag" style="justify-content:flex-end"><b id="dStat">Ready to roll</b></div><div id="dice"></div><button class="go" id="roll">Roll the dice ↻</button><b>TOTAL ROLLED</b><div class="big" id="total" style="font-size:60px;min-height:70px" aria-live="polite">–</div></div>
+ <div class="panel"><h2>Set up your roll</h2><p>Choose how many dice to roll and how many sides they have.</p>
+  <b>Number of dice</b><div class="row" style="justify-content:space-between"><button id="less" aria-label="Fewer dice">−</button><b id="num"></b><button id="more" aria-label="More dice">+</button></div>
+  <b>Sides per die</b><div class="sides" id="sides"></div>
+  <div class="note"><b id="last">No rolls yet</b><p id="range"></p></div></div>
+</div></section>
+
+<section id="proscons">
+<h1>Weigh the pros &amp; cons</h1><p>List what’s for and against a decision, then give each point a weight based on how much it matters.</p>
+<div class="split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+ <div class="stage" style="--tint:#f4d6d4"><div class="tag" style="justify-content:flex-end"><b>Live breakdown</b></div>
+  <svg viewBox="0 0 600 340" aria-hidden="true"><ellipse cx="300" cy="150" rx="270" ry="150" fill="none" stroke="#b97f78" stroke-dasharray="4 8"/><path d="M300 90V310M250 310H350" stroke="#45151B" stroke-width="9" stroke-linecap="round"/><line id="beam" stroke="#45151B" stroke-width="9" stroke-linecap="round"/><circle cx="300" cy="90" r="15" fill="#fff" stroke="#45151B" stroke-width="3"/><g id="pans"></g></svg>
+  <div class="result" aria-live="polite"><h2 id="verdict"></h2><span class="pill" id="diff" style="background:#fdebc0"></span><div class="meter"><span id="mp" style="background:#F99256"></span><span id="mc" style="background:#EA9DAE"></span></div><div class="tag"><span id="pp"></span><span id="cp"></span></div><p>Use the score as a guide, not as the final word.</p><div id="gut"><b>Gut check: how do you feel about this result?</b><div class="row"><button data-gut="Good sign. The result seems to match what you want.">Relieved</button><button data-gut="Notice that. You may be hoping for the other side. Is a reason missing or weighted too low?">Disappointed</button></div><p id="gutOut" aria-live="polite"></p></div></div></div>
+ <div class="panel"><h2>Your decision</h2><p>Give each point a weight from 1 (minor) to 5 (major).</p><b>What are you deciding?</b><div class="row"><input aria-label="Decision" value="Should I move to a new apartment?"></div>
+  <span class="pill" style="background:#fde4d6">Pros</span><div id="pros"></div><button class="x" data-add="pros">+ Add a pro</button><br>
+  <span class="pill" style="background:var(--pink)">Cons</span><div id="cons"></div><button class="x" data-add="cons">+ Add a con</button></div>
+</div></section>
+</main>
+<footer><div class="in bar"><div class="fgroup"><b class="brand" style="font-size:18px">WHAT SHOULD WE DO?</b><span>A little less back and forth.</span></div><div class="fgroup small"><span>© 2026 What Should We Do?</span></div></div></footer>
+
+<script>
+const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n);
+const el=(tag,props={})=>Object.assign(document.createElement(tag),props);
+const pages=[['home','home','Home'],['wheel','wheel','Wheel'],['coin','coinPage','Coin'],['dice','dicePage','Dice'],['pros-cons','proscons','Pros & cons']];
+pages.forEach(([h,,n])=>$('top').append(el('a',{href:'#'+h,textContent:n})));
+[['<svg viewBox="0 0 24 24" style="width:32px;fill:none;stroke:#45151B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>','Spin the wheel','Pick from a list of possibilities.','#f8d5dd'],['<svg viewBox="0 0 24 24" style="width:32px;fill:none;stroke:#45151B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 10v4"/></svg>','Flip a coin','Settle a two-way choice in one toss.','#fdf0cf'],['<svg viewBox="0 0 24 24" style="width:32px;fill:none;stroke:#45151B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M12 12h.01M15.5 15.5h.01"/></svg>','Roll the dice','Put a number to your next move.','#fde0c8'],['<svg viewBox="0 0 24 24" style="width:32px;fill:none;stroke:#45151B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 4v16M7 20h10M4 7h16M4 7l-2.5 6h5zM20 7l-2.5 6h5z"/></svg>','Weigh pros & cons','See which side carries more weight.','#f4d6d4']].forEach(([ic,t,d,c],i)=>{
+ const a=el('a',{href:'#'+pages[i+1][0]});a.innerHTML=`<i style="background:${c}">${ic}</i><h3>${t}</h3><p>${d}</p>`;$('cards').append(a)});
+function route(){
+ const cur=pages.find(p=>'#'+p[0]===location.hash)||pages[0];
+ pages.forEach(p=>$(p[1]).hidden=p!==cur);
+ [...$('top').children].forEach((a,i)=>pages[i]===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,0);
+ document.body.classList.toggle('at-home',cur===pages[0]);
+}
+addEventListener('hashchange',route);route();
+$('explore').onclick=()=>$('tools').scrollIntoView({behavior:'smooth'});
+
+const colors=['#EA9DAE','#FBDE9C','#F99256','#d9777a','#f6c6d0','#fcc7a8'];
+const color=(i,n)=>colors[i===n-1&&n%6===1?3:i%6];
+let opts=['Pizza','Tacos','Sushi','Burgers','Pasta','Thai'],turn=0;
+function draw(){
+ const n=opts.length,s=360/n,pt=(a,r)=>[200+r*Math.sin(a*Math.PI/180),200-r*Math.cos(a*Math.PI/180)];
+ $('wheelG').replaceChildren(...opts.map((t,i)=>{
+  const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g'),p=document.createElementNS(ns,'path'),x=document.createElementNS(ns,'text');
+  p.setAttribute('d',`M200 200L${pt((i-.5)*s,165)}A165 165 0 0 1 ${pt((i+.5)*s,165)}Z`);p.setAttribute('fill',color(i,n));p.setAttribute('stroke','#fff8ec');p.setAttribute('stroke-width',3);
+  x.setAttribute('x',310);x.setAttribute('y',205);x.setAttribute('transform',`rotate(${i*s-90} 200 200)`);x.setAttribute('text-anchor','middle');x.setAttribute('font-weight',700);x.setAttribute('font-size',n>8?12:16);x.textContent=t.length>11?t.slice(0,10)+'…':t;
+  g.append(p,x);return g}));
+ $('again').hidden=true;const w=$('wheel').querySelector('.win');if(w)w.hidden=true;
+ $('wCount').textContent=`${n} OPTIONS / EQUAL ODDS`;
+}
+function options(){
+ $('opts').replaceChildren(...opts.map((t,i)=>{
+  const r=el('div',{className:'row'}),d=el('span',{className:'dot'}),f=el('input',{value:t,ariaLabel:'Option '+(i+1)}),x=el('button',{className:'x',textContent:'×',ariaLabel:'Remove option',disabled:opts.length<3});
+  d.style.background=color(i,opts.length);f.oninput=()=>{opts[i]=f.value;draw()};x.onclick=()=>{opts.splice(i,1);options()};r.append(d,f,x);return r}));
+ $('addOpt').disabled=opts.length>=12;draw();
+}
+options();
+$('addOpt').onclick=()=>{opts.push('New option');options();const f=$('opts').lastChild.children[1];f.focus();f.select()};
+function lock(id,on){$(id).querySelectorAll('.panel button,.panel input,.stage>.go').forEach(x=>x.disabled=on)}
+$('spin').onclick=()=>{
+ const n=opts.length,i=rand(n),target=(360-i*360/n)%360;
+ turn+=1800+((target-turn%360)+360)%360;
+ lock('wheel',true);$('wStat').textContent='Spinning…';$('wOut').textContent='';
+ $('wheelG').style.transform=`rotate(${turn}deg)`;
+ setTimeout(()=>{lock('wheel',false);options();$('wStat').textContent='Last spin';$('wOut').textContent=opts[i]||'Option '+(i+1);$('again').hidden=opts.length<3;$('again').onclick=()=>{opts.splice(i,1);options();$('spin').click()}},3600);
+};
+const anim=(x,c)=>{x.classList.remove(c);void x.getBoundingClientRect();x.classList.add(c)};
+$('flip').onclick=()=>{
+ const h=!rand(2),side=h?'HEADS':'TAILS';lock('coinPage',true);anim($('coin'),'flip');$('cStat').textContent='Flipping…';$('cSide').textContent=$('cPick').textContent='';
+ setTimeout(()=>{lock('coinPage',false);$('coin').classList.toggle('tails',!h);$('face').textContent=$('cSide').textContent=side;$('cPick').textContent=$(h?'heads':'tails').value;$('cStat').textContent='Last flip'},1000);
+};
+
+let count=2,sides=6,rolls=[4,3];
+const pips={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+function dice(){
+ $('dice').replaceChildren(...Array.from({length:count},(_,i)=>{
+  const d=el('div',{className:'dd c'+i%2}),v=rolls[i];
+  if(sides===6){
+   const turns=['','rotateY(-90deg)','rotateX(-90deg)','rotateX(90deg)','rotateY(90deg)','rotateY(180deg)'];
+   d.innerHTML='<div class="tilt"><div class="cube">'+[1,2,3,4,5,6].map(n=>`<div class="face f${n}">${pips[n].map(p=>`<s style="grid-area:${Math.ceil(p/3)}/${(p-1)%3+1}"></s>`).join('')}</div>`).join('')+'</div></div>';
+   d.querySelector('.cube').style.transform=turns[(v||1)-1];
+  }else{
+   const shape={4:'60,6 114,104 6,104',8:'60,4 112,60 60,116 8,60',10:'60,4 114,52 60,116 6,52',12:'60,5 114,44 93,110 27,110 6,44',20:'60,4 109,32 109,88 60,116 11,88 11,32'}[sides],pts=shape.split(' ');
+   d.innerHTML=`<svg class="gem" viewBox="0 0 120 120"><polygon class="body" points="${shape}"/>${pts.map((p,j)=>`<polygon points="60,${sides===4?72:60} ${p} ${pts[(j+1)%pts.length]}" fill="${j%2?'#45151B':'#fff'}" opacity="${j%2?.14:.22}"/>`).join('')}<circle cx="60" cy="${sides===4?72:60}" r="23" fill="#fff8ec"/><text x="60" y="${sides===4?81:69}" text-anchor="middle" font-size="26" font-weight="800">${v||'?'}</text></svg>`;
+  }
+  d.setAttribute('role','img');d.ariaLabel=v?'Die showing '+v:'Die not rolled';return d}));
+ $('num').textContent=count;$('less').disabled=count<2;$('more').disabled=count>5;
+ $('range').textContent=`With ${count} ${sides}-sided ${count>1?'dice':'die'}, totals can range from ${count} to ${count*sides}.`;
+ [...$('sides').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==='D'+sides));
+}
+function reset(){rolls=[];$('total').textContent='–';$('last').textContent='No rolls yet';$('dStat').textContent='Ready to roll';dice()}
+[4,6,8,10,12,20].forEach(s=>$('sides').append(el('button',{textContent:'D'+s,onclick:()=>{sides=s;reset()}})));
+$('less').onclick=()=>{count--;reset()};$('more').onclick=()=>{count++;reset()};reset();
+$('roll').onclick=()=>{
+ lock('dicePage',true);[...$('dice').children].forEach(d=>anim(d,'roll'));$('dStat').textContent='Rolling…';
+ setTimeout(()=>{lock('dicePage',false);rolls=Array.from({length:count},()=>1+rand(sides));const t=rolls.reduce((a,b)=>a+b);dice();$('total').textContent=t;$('last').textContent='Last roll: '+rolls.join(' + ')+(count>1?' = '+t:'');$('dStat').textContent='Last roll'},900);
+};
+
+const items={pros:[['Lower rent',5],['More space',3]],cons:[['Longer commute',4],['Moving costs',2]]};
+const sum=k=>items[k].reduce((a,x)=>a+x[1],0);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tilt=0,raf;
+function weigh(){
+ const p=sum('pros'),c=sum('cons'),goal=p+c?(c-p)/(p+c)*.3:0;
+ cancelAnimationFrame(raf);
+ const step=()=>{tilt+=(goal-tilt)*(calm?1:.12);if(Math.abs(goal-tilt)<.001)tilt=goal;balance(tilt,p,c);if(tilt!==goal)raf=requestAnimationFrame(step)};step();
+ $('verdict').textContent=p===c?'It’s evenly balanced':p>c?'Pros carry more weight':'Cons carry more weight';
+ $('diff').textContent=Math.abs(p-c)+'-POINT DIFFERENCE';
+ $('mp').style.flex=p||.01;$('mc').style.flex=c||.01;
+ $('pp').textContent=`Pros: ${p} points`;$('cp').textContent=`Cons: ${c} points`;
+ $('gut').hidden=p===c;$('gutOut').textContent='';
+}
+function balance(a,p,c){
+ const x=210*Math.cos(a),y=210*Math.sin(a);
+ Object.entries({x1:300-x,y1:90-y,x2:300+x,y2:90+y}).forEach(([k,v])=>$('beam').setAttribute(k,v));
+ const pan=(px,py,fill,num,label)=>`<g transform="translate(${px} ${py})"><path d="M-78 112L0 0L78 112" fill="none" stroke="#45151B" stroke-width="2"/><path d="M-78 112H78C70 180-70 180-78 112Z" fill="${fill}" stroke="#45151B" stroke-width="2"/><text y="100" text-anchor="middle" font-size="34" font-weight="700">${num}</text><text y="142" text-anchor="middle" font-size="14" font-weight="700">${label}</text></g>`;
+ $('pans').innerHTML=pan(300-x,90-y,'#F99256','+'+p,'PROS')+pan(300+x,90+y,'#EA9DAE','−'+c,'CONS');
+}
+function rows(k){
+ $(k).replaceChildren(...items[k].map((it,i)=>{
+  const r=el('div',{className:'row'}),f=el('input',{value:it[0],placeholder:'Describe this point',ariaLabel:k+' point'}),s=el('select',{ariaLabel:'Weight'}),x=el('button',{className:'x',textContent:'×',ariaLabel:'Remove point'});
+  for(let w=1;w<=5;w++)s.append(el('option',{textContent:w}));s.value=it[1];
+  f.oninput=()=>it[0]=f.value;s.onchange=()=>{it[1]=+s.value;weigh()};x.onclick=()=>{items[k].splice(i,1);rows(k)};r.append(f,s,x);return r}));
+ weigh();
+}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;items[k].push(['',3]);rows(k);$(k).lastChild.classList.add('new');$(k).lastChild.firstChild.focus()});
+function confetti(at){
+ if(calm)return;const r=at.getBoundingClientRect();
+ for(let i=0;i<28;i++){const b=el('i',{className:'bit'});b.style.cssText=`left:${r.x+r.width/2}px;top:${r.y}px;background:${colors[i%6]}`;document.body.append(b);
+  b.animate([{transform:'none',opacity:1},{transform:`translate(${rand(300)-150}px,${rand(220)-160}px) rotate(${rand(720)}deg)`,opacity:0}],{duration:900+rand(500),easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>b.remove()}
+}
+document.querySelectorAll('.stage>.go').forEach(go=>{
+ const w=el('div',{className:'win',hidden:true}),t=el('div',{className:'big'}),sub=el('div'),a=el('button',{className:'first',textContent:'Go again',onclick:()=>go.click()}),x=el('button',{textContent:'Close',onclick:()=>{w.hidden=true;go.focus()}});
+ w.setAttribute('role','status');w.append(t,sub,a,x);if(go.id==='spin')w.append($('again'));go.parentNode.append(w);
+});
+function win(o){
+ const w=o.closest('.stage').querySelector('.win'),v=o.textContent;w.hidden=!v||v==='\u2013';if(w.hidden)return;
+ w.children[0].textContent=v;w.children[1].textContent=o.id==='cSide'?$('cPick').textContent:o.id==='total'?$('last').textContent:'';anim(w,'pop');w.children[2].focus({preventScroll:true});
+}
+['wOut','cSide','total'].forEach(id=>new MutationObserver(()=>{const t=$(id);win(t);if(t.textContent&&t.textContent!=='–'){anim(t,'pop');confetti(t)}}).observe($(id),{childList:true}));
+document.querySelectorAll('[data-gut]').forEach(b=>b.onclick=()=>$('gutOut').textContent=b.dataset.gut);
+addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||calm||!e.detail)return;
+ const r=b.getBoundingClientRect(),d=el('span',{className:'ripple'});d.style.left=e.clientX-r.x+'px';d.style.top=e.clientY-r.y+'px';b.append(d);
+ d.animate([{scale:0,opacity:.7},{scale:14,opacity:0}],600).onfinish=()=>d.remove();
+},true);
+rows('pros');rows('cons');
+</script>
+</body>
+</html>
