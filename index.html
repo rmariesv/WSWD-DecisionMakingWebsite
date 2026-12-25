@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Should We Do?</title>
+<meta name="claude:search" content="A decision-making website where you spin a wheel, flip a coin or roll dice for quick choices. For bigger decisions, you list weighted pros and cons and watch a balance scale tip. It has a pastel pixel-art look.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&family=DM+Sans:wght@400;600;700&family=Sora:wght@800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="in"><nav id="nav" aria-label="Tools"></nav></header>
+<main class="in">
+<section id="home">
+<div class="hero"><div>
+<h1 aria-label="What should we do?"><canvas id="title" width="200" height="84" aria-hidden="true"></canvas></h1>
+<div class="divider" id="shortcuts"></div>
+<p>For the tiny toss-ups and the big what-ifs. Leave it to chance, or give the choice a little more thought.</p>
+<button class="go" id="explore">Explore the Tools ↓</button>
+</div><div class="art"><svg id="art" viewBox="0 0 600 420" aria-hidden="true"></svg></div></div>
+<div id="tools"><h2>How Do You Want to Decide?</h2><p>Four tools for different kinds of decisions.</p><div class="cards" id="cards"></div></div>
+<div class="faq"><h2>Frequently Asked Questions</h2><p class="lead">Quick answers before you leave it to chance.</p>
+<details open><summary>Which Tool Should I Use?</summary><p>Use the coin for two choices and the wheel for several. Dice give you numbers to use however you like. For a decision with real consequences, weigh the pros and cons.</p></details>
+<details><summary>Are the Results Really Random?</summary><p>The wheel, coin and dice use your browser’s random number generator. Each option, side or number has an equal chance.</p></details>
+<details><summary>How Does the Pros and Cons Scale Work?</summary><p>You give each point a weight from 1 to 5. The scale adds up each side and tips toward the heavier total.</p></details>
+<details><summary>Should I Follow the Result?</summary><p>Treat it as a nudge, not an order. If the answer disappoints you, that tells you something too.</p></details>
+<details><summary>Are My Entries Saved?</summary><p>No. Your options and points reset when you reload the page.</p></details>
+</div>
+</section>
+<section id="wheel"><h1>Spin the Wheel</h1><p>Add your options, give the wheel a spin, and see where it lands.</p>
+<div class="split"><div class="stage" style="--tint:#f8d5dd"><svg id="wheelSvg" viewBox="0 0 400 400" role="img" aria-label="Decision wheel"></svg><button class="go" id="spin">Spin the Wheel ↻</button><div class="big" id="wheelResult" aria-live="polite"></div><button id="again" hidden>Remove &amp; Re-spin</button></div>
+<div class="panel"><h2>Your Options</h2><p>Edit the choices you want on the wheel.</p><div id="options"></div><button id="addOpt">+ Add an Option</button><p>Every option has the same chance of winning.</p></div></div></section>
+<section id="coinPage"><h1>Flip a Coin</h1><p>Two options, one toss. Put a choice on each side and let the coin call it.</p>
+<div class="split"><div class="stage" style="--tint:#fdf0cf"><svg viewBox="0 0 400 400" aria-hidden="true"><g id="coin"></g></svg><button class="go" id="flip">Flip the Coin ↻</button><div class="big" id="coinSide" aria-live="polite"></div></div>
+<div class="panel"><h2>Choose Your Sides</h2><p>Give each side of the coin a choice.</p><b>Heads</b><div class="row"><input id="heads" aria-label="Heads choice" value="Cook at home"></div><b>Tails</b><div class="row"><input id="tails" aria-label="Tails choice" value="Order in"></div><div class="note"><b>50 / 50 Odds</b><p>Both sides are equally likely.</p></div></div></div></section>
+<section id="dicePage"><h1>Roll the Dice</h1><p>Roll one or more dice and use the numbers however you like.</p>
+<div class="split"><div class="stage" style="--tint:#fde0c8"><div id="dice"></div><button class="go" id="roll">Roll the Dice ↻</button><b>Total Rolled</b><div class="big" id="total" aria-live="polite">–</div></div>
+<div class="panel"><h2>Set Up Your Roll</h2><p>Choose how many dice to roll and how many sides they have.</p><b>Number of Dice</b><div class="row stepper"><button id="less" aria-label="Fewer dice">−</button><b id="count"></b><button id="more" aria-label="More dice">+</button></div><b>Sides per Die</b><div class="sides" id="sides"></div><div class="note"><b id="lastRoll">No Rolls Yet</b><p id="range"></p></div></div></div></section>
+<section id="proscons"><h1>Weigh the Pros &amp; Cons</h1><p>List what’s for and against a decision, then weigh each point by how much it matters.</p>
+<div class="split even"><div class="stage" style="--tint:#f4d6d4"><svg id="scale" viewBox="0 0 600 340" aria-hidden="true"></svg>
+<div class="result" aria-live="polite"><h2 id="verdict"></h2><p id="difference"></p><div class="meter"><span id="proMeter" style="background:#F99256"></span><span id="conMeter" style="background:#EA9DAE"></span></div><p id="points"></p><p>Use the score as a guide, not as the final word.</p>
+<div id="gut"><b>Gut Check: How Do You Feel About This Result?</b><div class="row"><button data-gut="Good sign. The result seems to match what you want.">Relieved</button><button data-gut="Notice that. You may be hoping for the other side. Is a reason missing or weighted too low?">Disappointed</button></div><p id="gutReply" aria-live="polite"></p></div></div></div>
+<div class="panel"><h2>Your Decision</h2><p>Give each point a weight from 1 (minor) to 5 (major).</p><b>What Are You Deciding?</b><div class="row"><input aria-label="Decision" value="Should I move to a new apartment?"></div><b>Pros</b><div id="pros"></div><button data-add="pros">+ Add a Pro</button><b class="cons-label">Cons</b><div id="cons"></div><button data-add="cons">+ Add a Con</button></div></div></section>
+</main>
+<footer><div class="in"><b class="brand">What Should We Do?</b><span>A little less back and forth.</span><small>© 2026 What Should We Do?</small></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
